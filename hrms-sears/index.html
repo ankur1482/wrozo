@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sears Global HRMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-logo" alt="Sears logo" 
+             src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Sears_Canada_logo.svg" />
+        <div class="brand-text">
+          <h1>Sears Global HRMS</h1>
+          <p class="subtitle">Onboarding and Exit Management</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="exportDataBtn" class="btn btn-secondary" title="Export data as JSON">Export</button>
+        <label class="btn btn-secondary file-btn" title="Import data from JSON">
+          Import
+          <input id="importDataInput" type="file" accept="application/json" />
+        </label>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <nav>
+          <button class="nav-link active" data-target="dashboard">Dashboard</button>
+          <button class="nav-link" data-target="onboarding">Onboarding</button>
+          <button class="nav-link" data-target="exit">Exit</button>
+          <button class="nav-link" data-target="employees">Employees</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section id="dashboard" class="view active">
+          <div class="cards">
+            <div class="card kpi">
+              <div class="kpi-value" id="kpiEmployees">0</div>
+              <div class="kpi-label">Active Employees</div>
+            </div>
+            <div class="card kpi">
+              <div class="kpi-value" id="kpiOnboarding">0</div>
+              <div class="kpi-label">Onboarding in Progress</div>
+            </div>
+            <div class="card kpi">
+              <div class="kpi-value" id="kpiExit">0</div>
+              <div class="kpi-label">Exits in Progress</div>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div class="card">
+              <h3>Recent Onboardings</h3>
+              <ul id="recentOnboardings" class="list"></ul>
+            </div>
+            <div class="card">
+              <h3>Recent Exits</h3>
+              <ul id="recentExits" class="list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="onboarding" class="view">
+          <div class="card">
+            <h2>New Hire Onboarding</h2>
+            <div class="stepper" id="onbStepper">
+              <div class="step active" data-step="1">1. Personal</div>
+              <div class="step" data-step="2">2. Job</div>
+              <div class="step" data-step="3">3. Documents</div>
+              <div class="step" data-step="4">4. Equipment</div>
+              <div class="step" data-step="5">5. Approvals</div>
+              <div class="step" data-step="6">6. Summary</div>
+            </div>
+
+            <form id="onbForm" class="form">
+              <div class="form-step active" data-step="1">
+                <div class="grid two">
+                  <label>
+                    Full Name
+                    <input required name="fullName" placeholder="Jane Doe" />
+                  </label>
+                  <label>
+                    Email
+                    <input required name="email" type="email" placeholder="jane.doe@sears.com" />
+                  </label>
+                  <label>
+                    Phone
+                    <input name="phone" placeholder="+1 555 555 1234" />
+                  </label>
+                  <label>
+                    Address
+                    <input name="address" placeholder="City, Country" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="2">
+                <div class="grid two">
+                  <label>
+                    Department
+                    <select name="department" required>
+                      <option value="">Select department</option>
+                      <option>HR</option>
+                      <option>IT</option>
+                      <option>Finance</option>
+                      <option>Operations</option>
+                      <option>Sales</option>
+                    </select>
+                  </label>
+                  <label>
+                    Designation
+                    <input name="designation" placeholder="Software Engineer" required />
+                  </label>
+                  <label>
+                    Location
+                    <input name="location" placeholder="Hoffman Estates, IL" />
+                  </label>
+                  <label>
+                    Joining Date
+                    <input name="joiningDate" type="date" required />
+                  </label>
+                  <label>
+                    Manager
+                    <input name="manager" placeholder="Manager Name" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="3">
+                <div class="grid two">
+                  <label>
+                    Government ID (PDF/Image)
+                    <input name="docGovId" type="file" accept=".pdf,image/*" />
+                  </label>
+                  <label>
+                    Address Proof (PDF/Image)
+                    <input name="docAddress" type="file" accept=".pdf,image/*" />
+                  </label>
+                  <label>
+                    Education Certificates (ZIP/PDF)
+                    <input name="docEducation" type="file" accept=".zip,.pdf" />
+                  </label>
+                  <label>
+                    Signed Offer Letter (PDF)
+                    <input name="docOffer" type="file" accept=".pdf" />
+                  </label>
+                </div>
+                <label class="checkbox">
+                  <input type="checkbox" name="docsVerified" /> Docs verified by HR
+                </label>
+              </div>
+
+              <div class="form-step" data-step="4">
+                <div class="grid two">
+                  <label>
+                    Laptop Serial No.
+                    <input name="assetLaptop" placeholder="SN-XXXX" />
+                  </label>
+                  <label>
+                    Phone IMEI
+                    <input name="assetPhone" placeholder="IMEI-XXXX" />
+                  </label>
+                  <label>
+                    Access Card No.
+                    <input name="assetCard" placeholder="AC-XXXX" />
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="vpnAccess" /> VPN Access Provisioned
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="5">
+                <div class="grid three">
+                  <label class="checkbox">
+                    <input type="checkbox" name="approvalHR" /> HR Approved
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="approvalIT" /> IT Approved
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="approvalFinance" /> Finance Approved
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="6">
+                <div id="onbSummary" class="summary"></div>
+                <div class="info">Review and click Complete to mark onboarding as done.</div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="onbPrev">Back</button>
+                <button type="button" class="btn" id="onbNext">Next</button>
+                <button type="submit" class="btn btn-primary" id="onbComplete" style="display:none;">Complete Onboarding</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="exit" class="view">
+          <div class="card">
+            <h2>Employee Exit</h2>
+            <div class="stepper" id="exitStepper">
+              <div class="step active" data-step="1">1. Initiate</div>
+              <div class="step" data-step="2">2. Handover</div>
+              <div class="step" data-step="3">3. Assets</div>
+              <div class="step" data-step="4">4. Interview</div>
+              <div class="step" data-step="5">5. Clearance</div>
+              <div class="step" data-step="6">6. Settlement</div>
+            </div>
+
+            <form id="exitForm" class="form">
+              <div class="form-step active" data-step="1">
+                <div class="grid three">
+                  <label>
+                    Employee Email
+                    <input name="email" type="email" placeholder="jane.doe@sears.com" required />
+                  </label>
+                  <label>
+                    Last Working Day
+                    <input name="lwd" type="date" required />
+                  </label>
+                  <label>
+                    Reason
+                    <select name="reason">
+                      <option>Resignation</option>
+                      <option>Termination</option>
+                      <option>Contract End</option>
+                      <option>Retirement</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="2">
+                <div class="grid two">
+                  <label class="checkbox"><input type="checkbox" name="handoverDocs" /> Documents handed over</label>
+                  <label class="checkbox"><input type="checkbox" name="handoverCode" /> Code/Access transferred</label>
+                  <label class="checkbox"><input type="checkbox" name="handoverKnowledge" /> Knowledge transfer complete</label>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="3">
+                <div class="grid two">
+                  <label class="checkbox"><input type="checkbox" name="returnedLaptop" /> Laptop returned</label>
+                  <label class="checkbox"><input type="checkbox" name="returnedPhone" /> Phone returned</label>
+                  <label class="checkbox"><input type="checkbox" name="returnedCard" /> Access card returned</label>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="4">
+                <label>
+                  Exit Interview Notes
+                  <textarea name="exitNotes" rows="5" placeholder="Feedback, reasons, suggestions..."></textarea>
+                </label>
+              </div>
+
+              <div class="form-step" data-step="5">
+                <div class="grid three">
+                  <label class="checkbox"><input type="checkbox" name="clearHR" /> HR Clearance</label>
+                  <label class="checkbox"><input type="checkbox" name="clearIT" /> IT Clearance</label>
+                  <label class="checkbox"><input type="checkbox" name="clearFinance" /> Finance Clearance</label>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="6">
+                <div class="grid two">
+                  <label>
+                    Notice Buyout ($)
+                    <input name="buyout" type="number" min="0" step="0.01" />
+                  </label>
+                  <label>
+                    Final Settlement ($)
+                    <input name="settlement" type="number" min="0" step="0.01" />
+                  </label>
+                </div>
+                <div class="info">Review and click Complete to finalize exit.</div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="exitPrev">Back</button>
+                <button type="button" class="btn" id="exitNext">Next</button>
+                <button type="submit" class="btn btn-danger" id="exitComplete" style="display:none;">Complete Exit</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="employees" class="view">
+          <div class="card">
+            <div class="row between center">
+              <h2>Employees</h2>
+              <div>
+                <input id="employeeSearch" class="input" placeholder="Search by name or email" />
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="table" id="employeesTable">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <span>© <span id="year"></span> Sears Global HRMS · For internal demo use</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
